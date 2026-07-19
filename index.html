@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日庆祝网站 🎂</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">🎂 生日派对</div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="showSection('home')" class="nav-link active">首页</a></li>
+                <li><a href="#photos" onclick="showSection('photos')" class="nav-link">照片墙</a></li>
+                <li><a href="#wishes" onclick="showSection('wishes')" class="nav-link">许愿墙</a></li>
+                <li><a href="#cake" onclick="showSection('cake')" class="nav-link">生日蛋糕</a></li>
+                <li><a href="#messages" onclick="showSection('messages')" class="nav-link">祝福留言</a></li>
+                <li><a href="#card" onclick="showSection('card')" class="nav-link">制作贺卡</a></li>
+            </ul>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="section active">
+            <div class="hero">
+                <div class="balloons-container">
+                    <div class="balloon balloon-1">🎈</div>
+                    <div class="balloon balloon-2">🎈</div>
+                    <div class="balloon balloon-3">🎈</div>
+                    <div class="balloon balloon-4">🎈</div>
+                    <div class="balloon balloon-5">🎈</div>
+                    <div class="balloon balloon-6">🎈</div>
+                </div>
+                <div class="confetti-container" id="confetti"></div>
+                <div class="hero-content">
+                    <h1 class="birthday-title">🎉 生日快乐！🎉</h1>
+                    <p class="birthday-subtitle">亲爱的 <span id="birthdayName">华欣瑜🐟</span></p>
+                    <div class="countdown" id="countdown">
+                        <div class="countdown-item">
+                            <span id="days">00</span>
+                            <span class="label">天</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="hours">00</span>
+                            <span class="label">时</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="minutes">00</span>
+                            <span class="label">分</span>
+                        </div>
+                        <div class="countdown-item">
+                            <span id="seconds">00</span>
+                            <span class="label">秒</span>
+                        </div>
+                    </div>
+                    <p class="countdown-label">距离生日还有</p>
+                </div>
+            </div>
+            <div class="greeting-cards">
+                <h2>🎁 今日祝福</h2>
+                <div class="card-showcase">
+                    <div class="showcase-card">
+                        <div class="card-icon">🎂</div>
+                        <h3>生日快乐</h3>
+                        <p>愿你的每一天都充满阳光和欢笑！</p>
+                        <span class="card-source">—— 你的朋友</span>
+                    </div>
+                    <div class="showcase-card">
+                        <div class="card-icon">🎈</div>
+                        <h3>岁岁平安</h3>
+                        <p>愿你健康快乐，幸福永远！</p>
+                        <span class="card-source">—— 你的家人</span>
+                    </div>
+                    <div class="showcase-card">
+                        <div class="card-icon">🌟</div>
+                        <h3>前程似锦</h3>
+                        <p>愿你的未来闪闪发光！</p>
+                        <span class="card-source">—— 爱你的人</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="photos" class="section">
+            <h2>📷 生日照片墙</h2>
+            <div class="photo-grid" id="photoGrid">
+            </div>
+        </section>
+
+        <section id="wishes" class="section">
+            <h2>⭐ 许愿墙</h2>
+            <div class="wish-form">
+                <input type="text" id="wishInput" placeholder="写下你的愿望..." maxlength="50">
+                <input type="text" id="wishAuthor" placeholder="你的名字">
+                <button onclick="submitWish()" class="wish-btn">✨ 许愿</button>
+            </div>
+            <div class="wish-wall" id="wishWall">
+            </div>
+        </section>
+
+        <section id="cake" class="section">
+            <h2>🎂 生日蛋糕</h2>
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-top"></div>
+                    <div class="cake-middle"></div>
+                    <div class="cake-bottom"></div>
+                    <div class="cake-decoration"></div>
+                    <div class="candles">
+                        <div class="candle" id="candle1"><div class="flame"></div></div>
+                        <div class="candle" id="candle2"><div class="flame"></div></div>
+                        <div class="candle" id="candle3"><div class="flame"></div></div>
+                        <div class="candle" id="candle4"><div class="flame"></div></div>
+                        <div class="candle" id="candle5"><div class="flame"></div></div>
+                    </div>
+                </div>
+                <div class="smoke-container" id="smoke"></div>
+                <div class="fireworks-container" id="fireworks"></div>
+                <button class="blow-btn" onclick="blowCandles()" id="blowBtn">🎤 吹蜡烛许愿</button>
+                <button class="relight-btn" onclick="relightCandles()" id="relightBtn" style="display: none;">🔄 重新点亮</button>
+            </div>
+            <div class="birthday-message" id="birthdayMessage"></div>
+        </section>
+
+        <section id="messages" class="section">
+            <h2>💬 祝福留言</h2>
+            <div class="message-form">
+                <input type="text" id="messageAuthor" placeholder="你的名字">
+                <textarea id="messageContent" placeholder="写下你的祝福..."></textarea>
+                <button onclick="sendMessage()" class="send-btn">📤 发送祝福</button>
+            </div>
+            <div class="message-list" id="messageList">
+                <div class="message-item">
+                    <div class="avatar">👤</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="author">周柳彤</span>
+                            <span class="time">刚刚</span>
+                        </div>
+                        <p>生日快乐！愿你健康成长，学业进步！</p>
+                    </div>
+                </div>
+                <div class="message-item">
+                    <div class="avatar">👩</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="author">李梦琪</span>
+                            <span class="time">5分钟前</span>
+                        </div>
+                        <p>宝贝，生日快乐！妈妈永远爱你！</p>
+                    </div>
+                </div>
+                <div class="message-item">
+                    <div class="avatar">👧</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="author">欧阳卓君</span>
+                            <span class="time">10分钟前</span>
+                        </div>
+                        <p>生日快乐！周末一起去玩吧！🎮</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="card" class="section">
+            <h2>🎁 制作生日贺卡</h2>
+            <div class="card-maker-container">
+                <div class="template-selector">
+                    <h3>选择贺卡模板</h3>
+                    <div class="templates">
+                        <div class="template-item" onclick="selectTemplate('balloons')" id="template-balloons">
+                            <div class="template-preview balloons-bg"></div>
+                            <span>气球主题</span>
+                        </div>
+                        <div class="template-item" onclick="selectTemplate('cake')" id="template-cake">
+                            <div class="template-preview cake-bg"></div>
+                            <span>蛋糕主题</span>
+                        </div>
+                        <div class="template-item" onclick="selectTemplate('stars')" id="template-stars">
+                            <div class="template-preview stars-bg"></div>
+                            <span>星空主题</span>
+                        </div>
+                        <div class="template-item" onclick="selectTemplate('flowers')" id="template-flowers">
+                            <div class="template-preview flowers-bg"></div>
+                            <span>鲜花主题</span>
+                        </div>
+                        <div class="template-item" onclick="selectTemplate('line-dog')" id="template-line-dog">
+                            <div class="template-preview line-dog-bg"></div>
+                            <span>小狗</span>
+                        </div>
+                        <div class="template-item" onclick="selectTemplate('xue-zhi-qian')" id="template-xue-zhi-qian">
+                            <div class="template-preview xue-zhi-qian-bg"></div>
+                            <span>唱歌</span>
+                        </div>
+                        <div class="template-item" onclick="selectTemplate('huang-zi-hong-fan')" id="template-huang-zi-hong-fan">
+                            <div class="template-preview huang-zi-hong-fan-bg"></div>
+                            <span>星星</span>
+                        </div>
+                        <div class="template-item" onclick="selectTemplate('tao-zhe')" id="template-tao-zhe">
+                            <div class="template-preview tao-zhe-bg"></div>
+                            <span>钢琴</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-editor">
+                    <h3>编辑贺卡内容</h3>
+                    <div class="editor-form">
+                        <label>收件人</label>
+                        <input type="text" id="cardRecipient" placeholder="亲爱的...">
+                        <label>祝福语</label>
+                        <textarea id="cardMessage" placeholder="写下你的祝福..."></textarea>
+                        <label>落款</label>
+                        <input type="text" id="cardSender" placeholder="来自...">
+                    </div>
+                </div>
+                <div class="card-preview-container">
+                    <h3>贺卡预览</h3>
+                    <div class="card-preview" id="cardPreview">
+                        <div class="preview-content">
+                            <div class="preview-recipient" id="previewRecipient">亲爱的华欣瑜</div>
+                            <div class="preview-message" id="previewMessage">祝你生日快乐！愿你每一天都充满阳光和欢笑，所有的梦想都能实现！</div>
+                            <div class="preview-sender" id="previewSender">来自：你的朋友</div>
+                            <div class="preview-date" id="previewDate">2024年1月1日</div>
+                        </div>
+                    </div>
+                    <button onclick="generateCard()" class="generate-btn">✨ 生成贺卡</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>🎂 生日快乐！愿美好的时光永远伴随你！</p>
+        <p>&copy; 2026 生日庆祝网站</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
